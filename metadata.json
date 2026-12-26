@@ -1,0 +1,8 @@
+{
+  "name": "Remix Tannu Construction",
+  "description": "Construction billing, vehicles, diesel, labour, staff, and project management app with secure user authentication and session management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

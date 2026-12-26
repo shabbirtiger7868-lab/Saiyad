@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tannu Construction</string>
+    <string name="brand_tagline">Infrastructure &amp; Site Operations</string>
+    <string name="brand_logo_desc">Tannu Construction emblem</string>
+
+    <string name="auth_tab_login">Sign In</string>
+    <string name="auth_tab_signup">Create Account</string>
+    <string name="auth_login_heading">Welcome back</string>
+    <string name="auth_login_subheading">Sign in to access billing, fleet, labour, and site records.</string>
+    <string name="auth_signup_heading">Create your account</string>
+    <string name="auth_signup_subheading">Protected with salted password hashing and encrypted sessions.</string>
+
+    <string name="label_full_name">Full name</string>
+    <string name="hint_full_name">e.g. Aiyub Saiyad</string>
+    <string name="label_identifier">Mobile number or email</string>
+    <string name="hint_identifier">10-digit mobile or name@email.com</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">Minimum 8 characters</string>
+    <string name="label_confirm_password">Confirm password</string>
+    <string name="hint_confirm_password">Re-enter your password</string>
+    <string name="label_role">Account role</string>
+    <string name="role_admin">Owner / Admin</string>
+    <string name="role_admin_desc">Full access to all modules and billing</string>
+    <string name="role_employee">Staff / Employee</string>
+    <string name="role_employee_desc">Site operations access (restricted delete)</string>
+    <string name="label_remember_me">Keep me signed in for 30 days</string>
+    <string name="action_sign_in">Sign In</string>
+    <string name="action_create_account">Create Account</string>
+    <string name="action_switch_to_signup">New here? Create an account</string>
+    <string name="action_switch_to_login">Already have an account? Sign in</string>
+    <string name="action_show_password">Show password</string>
+    <string name="action_hide_password">Hide password</string>
+
+    <string name="password_strength_label">Password strength: %1$s</string>
+    <string name="strength_weak">Weak</string>
+    <string name="strength_fair">Fair</string>
+    <string name="strength_good">Good</string>
+    <string name="strength_strong">Strong</string>
+    <string name="rule_min_length">8+ chars</string>
+    <string name="rule_uppercase">Uppercase</string>
+    <string name="rule_lowercase">Lowercase</string>
+    <string name="rule_digit">Number</string>
+    <string name="rule_special">Symbol</string>
+
+    <string name="security_footer_note">Credentials use PBKDF2-HMAC-SHA256 hashing with per-user salts and Keystore-encrypted sessions on this device.</string>
+    <string name="error_no_accounts_hint">No account yet? Switch to Create Account to get started.</string>
+    <string name="error_invalid_name">Please enter your full name (at least 2 characters).</string>
+    <string name="error_invalid_identifier">Enter a valid 10-digit mobile number or email address.</string>
+    <string name="error_weak_password">Use at least 8 characters with uppercase, lowercase, and a number.</string>
+    <string name="error_password_mismatch">Passwords do not match.</string>
+    <string name="error_account_exists">An account with this mobile number or email already exists.</string>
+    <string name="error_invalid_credentials">Invalid mobile/email or password.</string>
+    <string name="error_account_locked">Too many failed attempts. Please wait %1$d seconds before trying again.</string>
+    <string name="error_generic_auth">Could not complete authentication. Please try again.</string>
+    <string name="error_current_password_wrong">Current password is incorrect.</string>
+    <string name="error_same_password">New password must be different from your current password.</string>
+
+    <string name="account_menu_desc">Open account and session settings</string>
+    <string name="account_sheet_title">Account &amp; Sessions</string>
+    <string name="session_status_active">Encrypted session active</string>
+    <string name="session_started_label">Signed in</string>
+    <string name="session_expires_label">Expires</string>
+    <string name="session_persistence_label">Persistence</string>
+    <string name="session_persistence_long">30-day session</string>
+    <string name="session_persistence_short">12-hour session</string>
+    <string name="active_sessions_title">Active Sessions (%1$d)</string>
+    <string name="session_this_device">This device (current)</string>
+    <string name="session_other_label">Previous session</string>
+    <string name="action_revoke">Revoke</string>
+    <string name="action_change_password">Change Password</string>
+    <string name="action_logout_all">Log Out All Sessions</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save_password">Update Password</string>
+    <string name="action_reload_workspace">Reload workspace</string>
+
+    <string name="dialog_change_password_title">Change Password</string>
+    <string name="label_current_password">Current password</string>
+    <string name="label_new_password">New password</string>
+    <string name="dialog_password_changed_msg">Password updated. Other active sessions were signed out.</string>
+    <string name="dialog_logout_confirm_title">Sign out of Tannu Construction?</string>
+    <string name="dialog_logout_confirm_body">Your encrypted session will be revoked on this device. Saved business data stays safe on your phone.</string>
+    <string name="dialog_logout_all_confirm_title">Revoke all active sessions?</string>
+    <string name="dialog_logout_all_confirm_body">Every active session for this account will be invalidated and you will return to Sign In.</string>
+    <string name="msg_session_expired">Your session has expired. Please sign in again.</string>
+    <string name="msg_signed_out">You have been signed out securely.</string>
+    <string name="msg_session_revoked">Session revoked.</string>
+    <string name="msg_file_saved">Saved to Downloads: %1$s</string>
+    <string name="msg_file_save_failed">Could not save file.</string>
+    <string name="msg_file_share_failed">Could not share file.</string>
+    <string name="loading_session">Verifying encrypted session…</string>
+    <string name="share_chooser_title">Share via</string>
+    <string name="workspace_unavailable_title">Workspace unavailable</string>
+    <string name="workspace_unavailable_body">Could not load the Tannu Construction workspace asset.</string>
+</resources>
