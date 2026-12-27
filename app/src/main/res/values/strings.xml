@@ -93,4 +93,25 @@
     <string name="share_chooser_title">Share via</string>
     <string name="workspace_unavailable_title">Workspace unavailable</string>
     <string name="workspace_unavailable_body">Could not load the Tannu Construction workspace asset.</string>
+
+    <string name="action_sign_in_google">Continue with Google</string>
+    <string name="auth_or_divider">or</string>
+    <string name="cloud_sync_title">Firebase Cloud Sync</string>
+    <string name="cloud_sync_subtitle">Back up and restore your billing, fleet, labour, and site records securely with Firestore.</string>
+    <string name="cloud_sign_in_heading">Connect Google Account</string>
+    <string name="cloud_sign_in_body">Sign in with Google to store private encrypted-session backups in your own isolated cloud space.</string>
+    <string name="cloud_connected_label">Connected with Google</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_open_cloud_sync">Open Cloud Sync</string>
+    <string name="label_backup_name">Backup label (optional)</string>
+    <string name="hint_backup_name">e.g. Month-end billing snapshot</string>
+    <string name="action_backup_now">Back Up Workspace Now</string>
+    <string name="cloud_backups_heading">Saved Cloud Backups</string>
+    <string name="cloud_backups_empty">No cloud backups yet. Tap Back Up Workspace Now to save your first snapshot.</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_delete_backup">Delete backup</string>
+    <string name="dialog_delete_backup_title">Delete cloud backup?</string>
+    <string name="dialog_delete_backup_body">Remove \"%1$s\" permanently from Firebase Firestore?</string>
+    <string name="msg_backup_restored_reloading">Cloud backup restored. Reloading workspace…</string>
 </resources>

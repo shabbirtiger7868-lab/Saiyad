@@ -49,12 +49,15 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -66,6 +69,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,6 +79,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -87,6 +92,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.credentials.CredentialManager
 import com.example.R
 import com.example.auth.AuthError
 import com.example.auth.AuthMode
@@ -94,6 +100,7 @@ import com.example.auth.AuthUiState
 import com.example.auth.PasswordPolicyCheck
 import com.example.auth.PasswordStrength
 import com.example.auth.UserRole
+import com.example.firebase.onGoogleSignInClicked
 import com.example.ui.theme.GoldBright
 import com.example.ui.theme.GoldChampagne
 import com.example.ui.theme.GoldPrimary
@@ -113,6 +120,7 @@ fun AuthScreen(
   onRememberMeChange: (Boolean) -> Unit,
   onSubmitLogin: () -> Unit,
   onSubmitSignUp: () -> Unit,
+  onGoogleAuthSuccess: () -> Unit = {},
 ) {
   val bgColor = MaterialTheme.colorScheme.background
   val goldGlowColor = GoldBright.copy(alpha = 0.16f)
@@ -284,6 +292,11 @@ fun AuthScreen(
                 )
             }
           }
+
+          Spacer(modifier = Modifier.height(6.dp))
+          GoogleSignInDividerAndButton(
+            onAuthSuccess = onGoogleAuthSuccess,
+          )
         }
       }
 
@@ -995,6 +1008,94 @@ fun SessionCheckingScreen() {
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
+    }
+  }
+}
+
+@Composable
+private fun GoogleSignInDividerAndButton(
+  onAuthSuccess: () -> Unit,
+) {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  val credentialManager = remember(context) { CredentialManager.create(context) }
+  var isLoading by remember { mutableStateOf(false) }
+  var errorText by remember { mutableStateOf<String?>(null) }
+
+  Column(modifier = Modifier.fillMaxWidth()) {
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      HorizontalDivider(
+        modifier = Modifier.weight(1f),
+        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+      )
+      Text(
+        text = stringResource(R.string.auth_or_divider),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 12.dp),
+      )
+      HorizontalDivider(
+        modifier = Modifier.weight(1f),
+        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+      )
+    }
+
+    if (errorText != null) {
+      StatusBanner(
+        text = errorText!!,
+        isError = true,
+        icon = Icons.Outlined.ErrorOutline,
+        modifier = Modifier.padding(bottom = 10.dp).testTag("google_auth_error_banner"),
+      )
+    }
+
+    OutlinedButton(
+      onClick = {
+        errorText = null
+        isLoading = true
+        onGoogleSignInClicked(
+          context = context,
+          credentialManager = credentialManager,
+          scope = scope,
+          onAuthSuccess = {
+            isLoading = false
+            onAuthSuccess()
+          },
+          onAuthError = { msg ->
+            isLoading = false
+            errorText = msg
+          },
+          onAuthCancelled = { isLoading = false },
+        )
+      },
+      enabled = !isLoading,
+      shape = RoundedCornerShape(14.dp),
+      border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
+      modifier = Modifier.fillMaxWidth().height(50.dp).testTag("google_sign_in_button"),
+    ) {
+      if (isLoading) {
+        CircularProgressIndicator(
+          modifier = Modifier.size(20.dp),
+          color = GoldPrimary,
+          strokeWidth = 2.dp,
+        )
+      } else {
+        Icon(
+          imageVector = Icons.Outlined.Cloud,
+          contentDescription = null,
+          tint = GoldPrimary,
+          modifier = Modifier.size(20.dp),
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+          text = stringResource(R.string.action_sign_in_google),
+          style = MaterialTheme.typography.labelLarge,
+          color = MaterialTheme.colorScheme.onSurface,
+        )
+      }
     }
   }
 }

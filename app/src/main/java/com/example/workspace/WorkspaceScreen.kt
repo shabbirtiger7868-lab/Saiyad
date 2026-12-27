@@ -35,6 +35,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CloudDone
+import androidx.compose.material.icons.outlined.CloudUpload
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Shield
@@ -74,8 +76,10 @@ import com.example.auth.AuthError
 import com.example.auth.AuthenticatedSession
 import com.example.auth.UserRole
 import com.example.ui.auth.AccountSessionsSheet
+import com.example.ui.cloud.CloudSyncSheet
 import com.example.ui.theme.GoldPrimary
 import com.example.ui.theme.SuccessGreen
+import com.google.firebase.auth.FirebaseUser
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
@@ -97,14 +101,18 @@ fun WorkspaceScreen(
   onChangePassword: (String, String, String) -> Unit,
   onResetChangePassword: () -> Unit,
   onClearNotice: () -> Unit,
+  firebaseUser: FirebaseUser? = null,
+  onSignOutGoogle: () -> Unit = {},
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   val snackbarHostState = remember { SnackbarHostState() }
   var showAccountSheet by remember { mutableStateOf(false) }
+  var showCloudSheet by remember { mutableStateOf(false) }
   var webViewRef by remember { mutableStateOf<WebView?>(null) }
   var assetError by remember { mutableStateOf(false) }
   var pendingFileCallback by remember { mutableStateOf<ValueCallback<Array<Uri>>?>(null) }
+  val restoredReloadMsg = stringResource(R.string.msg_backup_restored_reloading)
 
   val filePickerLauncher =
     rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -228,6 +236,22 @@ fun WorkspaceScreen(
           }
 
           Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(
+              onClick = { showCloudSheet = true },
+              modifier = Modifier.testTag("open_cloud_sync_button"),
+            ) {
+              Icon(
+                imageVector =
+                  if (firebaseUser != null) Icons.Outlined.CloudDone
+                  else Icons.Outlined.CloudUpload,
+                contentDescription = stringResource(R.string.action_open_cloud_sync),
+                tint =
+                  if (firebaseUser != null) SuccessGreen
+                  else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(21.dp),
+              )
+            }
+
             IconButton(
               onClick = {
                 if (workspaceHtml.isNotEmpty()) {
@@ -428,11 +452,55 @@ fun WorkspaceScreen(
       changePasswordSuccess = changePasswordSuccess,
       onDismiss = { showAccountSheet = false },
       onRevokeSession = onRevokeSession,
-      onSignOutCurrent = onSignOutCurrent,
-      onSignOutAll = onSignOutAll,
+      onSignOutCurrent = {
+        if (firebaseUser != null) onSignOutGoogle()
+        onSignOutCurrent()
+      },
+      onSignOutAll = {
+        if (firebaseUser != null) onSignOutGoogle()
+        onSignOutAll()
+      },
       onChangePassword = onChangePassword,
       onResetChangePassword = onResetChangePassword,
       onClearNotice = onClearNotice,
+    )
+  }
+
+  if (showCloudSheet) {
+    CloudSyncSheet(
+      firebaseUser = firebaseUser,
+      onRequestBackupPayload = { onPayload ->
+        val wv = webViewRef
+        if (wv == null) {
+          onPayload("{}")
+        } else {
+          wv.evaluateJavascript("(function(){try{return localStorage.getItem('tc')||'{}';}catch(e){return '{}';}})()") { raw ->
+            val unquoted =
+              runCatching { JSONObject("{\"v\":$raw}").optString("v", "{}") }
+                .getOrDefault("{}")
+                .ifBlank { "{}" }
+            onPayload(unquoted)
+          }
+        }
+      },
+      onRestoreBackupPayload = { payloadJson ->
+        val quoted = JSONObject.quote(payloadJson)
+        webViewRef?.evaluateJavascript(
+          "(function(){try{localStorage.setItem('tc',$quoted);return 'ok';}catch(e){return 'err';}})()"
+        ) {
+          if (workspaceHtml.isNotEmpty()) {
+            webViewRef?.loadDataWithBaseURL(
+              WORKSPACE_ORIGIN,
+              workspaceHtml,
+              "text/html",
+              "UTF-8",
+              null,
+            )
+          }
+          scope.launch { snackbarHostState.showSnackbar(restoredReloadMsg) }
+        }
+      },
+      onDismiss = { showCloudSheet = false },
     )
   }
 }

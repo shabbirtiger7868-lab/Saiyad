@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private profile metadata for an authenticated Tannu Construction Google user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user (immutable)."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the signed-in user (1-100 chars)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional verified email address from Google Sign-In (<=160 chars)."
+        },
+        "deviceLabel": {
+          "type": "string",
+          "description": "Optional device model label for the last sync (<=80 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "CloudBackup": {
+      "title": "Cloud Backup",
+      "description": "A snapshot of the user's Tannu Construction workspace data stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user (immutable)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable backup label (1-80 chars)."
+        },
+        "payloadJson": {
+          "type": "string",
+          "description": "Serialized workspace JSON payload (1-800000 chars)."
+        },
+        "byteSize": {
+          "type": "integer",
+          "description": "UTF-8 byte length of payloadJson (0-800000)."
+        },
+        "deviceLabel": {
+          "type": "string",
+          "description": "Optional device model label that created the backup (<=80 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "label", "payloadJson", "byteSize", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user private profile documents isolated to request.auth.uid."
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/CloudBackup" },
+      "description": "Per-user cloud backups of Tannu Construction workspace records."
+    }
+  }
+}
